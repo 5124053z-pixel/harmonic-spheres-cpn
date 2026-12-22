@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\CP}{\mathbb{C}P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\bd}{\bar\partial}
+\newcommand{\n}{\nabla'}
+\newcommand{\nb}{\nabla''}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\coker}{coker}
+\title[Jacobi fields along harmonic two-spheres]{Jacobi fields along harmonic two-spheres in complex projective spaces}
+\author{Akihiro Maeda}
+\date{\today}
+\begin{document}
+\begin{abstract}
+Lemaire and Wood proved that all Jacobi fields along harmonic maps from the two-sphere to $\CP^2$ are integrable. We consider $\CP^n$ for $n\ge3$. For linearly full harmonic maps all Jacobi fields are integrable, and we compute the nullity. For maps that are not full it can fail: for every $n\ge3$ we give an explicit example with rational coefficients, whose image lies in a $\CP^2$. The proof for full maps is a short argument with degrees of subbundles. It also gives a new proof that the space of full harmonic two-spheres of fixed area and spin in $S^{2n}$ is smooth.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A Jacobi field along a harmonic map $\psi$ is a vector field in the kernel of the second variation of the energy. It is \emph{integrable} if it is tangent to a smooth family of harmonic maps through $\psi$. All Jacobi fields along $\psi$ are integrable if and only if the harmonic maps which are $C^{2,\alpha}$-close to $\psi$ form a smooth manifold whose tangent space at $\psi$ is the space of Jacobi fields \cite[Lemma 1]{AS}, see \cite[Proposition 1.4]{LW1}. Lemaire and Wood proved integrability for all harmonic maps $S^2\to\CP^2$ \cite{LW1}. They remark that the case of $\CP^n$ with $n\ge3$ ``seems much more difficult to handle''. In \cite{LW2} they showed that integrability fails for some maps to $S^3$ and $S^4$. A map $S^2\to\CP^n$ is \emph{full} if its image is not contained in a proper projective subspace.
+
+\begin{theorem}\label{th:full}
+Let $\psi:S^2\to\CP^n$ be a full harmonic map. Then all Jacobi fields along $\psi$ are integrable. If $\psi$ is neither holomorphic nor antiholomorphic, let $W_r\subset W_{r+1}$ be its associated holomorphic subbundles, see \eqref{eq:pair}, and $a_j=-\deg W_j$. Then the real nullity of $\psi$ is
+\[
+ 2\big((1+2r-n)a_r+(1+n-2r)a_{r+1}+n+2r(n-r)\big).
+\]
+\end{theorem}
+
+\begin{theorem}\label{th:non}
+For every $n\ge3$ there is a harmonic map $S^2\to\CP^n$ with a Jacobi field that is not integrable. An example is the first Gauss transform of
+\[
+ f=(4z^3-1,\ 2z^5+z^2,\ z^6+2z^3,\ 0,\ldots,0),
+\]
+that is, the orthogonal complement of the line spanned by $f$ in the plane spanned by $f$ and $f'$ (extended over the zeros of $f\wedge f'$).
+\end{theorem}
+
+For $n=2$ Theorem~\ref{th:full} is contained in \cite{LW1}. A harmonic map to $\CP^2$ that is not full has its image in a $\CP^1$, and it is holomorphic or antiholomorphic. For such maps all Jacobi fields are integrable in every $\CP^n$, whether the map is full or not \cite[Propositions 4.1 and 4.2]{LW1}. So $n=3$ is the first case in which Theorem~\ref{th:non} is possible.
+
+The mechanism behind Theorem~\ref{th:non} is the one found by Lemaire and Wood for $S^4$ \cite[Section 3]{LW2}. In our example a map that is not full is a limit of full maps, and it is special among the maps that are not full. Here $f$ is a plane sextic with four cusps, and it is the projection of a sextic with four cusps in $\CP^3$. The general plane sextic with four cusps has no such lift. By contrast all minimal two-spheres of constant curvature in $\CP^n$ have only integrable normal Jacobi fields, also when they are not full \cite{CH}.
+
+The proof of Theorem~\ref{th:full} is based on a vanishing theorem for the deformations of the pair $(W_r,W_{r+1})$, Theorem~\ref{th:van}. Crawford \cite{Cr} and Lemaire and Wood \cite{LW0} studied the spaces of harmonic two-spheres in $\CP^2$. For all $n$ Kawabe \cite[Theorem 1.1]{Ka} considers the full holomorphic curves with all ramification indices fixed and states that they form complex manifolds. Here only $a_r$ and $a_{r+1}$ are fixed. The ramification indices may jump, and by Theorem~\ref{th:full} the smooth space of Theorem~\ref{th:van} contains all harmonic maps near $\psi$. We do not use the results of \cite{Ka}.
+
+In Section~\ref{sec:spheres} we apply Theorem~\ref{th:van} to horizontal curves in the twistor space of $S^{2n}$. This gives a short proof of \cite[Theorem A]{M}.
+
+\section{A vanishing theorem}
+Let $V=\CC^{n+1}$, and write $V$ also for the trivial bundle on $\PP^1$. Let $K$ be the canonical bundle. Fix $1\le r\le n-1$. We consider holomorphic subbundles $W_r\subset W_{r+1}$ of $V$ of rank $r$ and $r+1$ with
+\begin{equation}\label{eq:hor}
+ \partial W_r\subset K\otimes W_{r+1},\qquad\bigcap_zW_r(z)=0,\qquad\sum_zW_{r+1}(z)=V .
+\end{equation}
+Let $a_j=-\deg W_j$. Put $\EE=\End V\otimes\OO$. Let $\EE^k\subset\EE$ be the subbundle of endomorphisms which lower the index by $k$ in the filtration $0\subset W_r\subset W_{r+1}\subset V$. So $\EE^0$ preserves the filtration, $\EE^1$ maps $V\to W_{r+1}\to W_r\to0$, $\EE^2$ consists of the maps $V\to V/W_{r+1}\to W_r$, and $\EE^{-1}$ consists of the maps with $W_r\to W_{r+1}$. For the trace form we have $(\EE^k)^\perp=\EE^{1-k}$. By \eqref{eq:hor} differentiation maps $\EE^k$ to $K\otimes\EE^{k-1}$. The infinitesimal deformations of $(W_r,W_{r+1})$ with \eqref{eq:hor} are governed by the complex
+\[
+ \mathcal C:\quad\EE/\EE^0\xrightarrow{\ \partial\ }K\otimes\EE/\EE^{-1}.
+\]
+
+\begin{theorem}\label{th:van}
+We have $\mathbb H^1(\mathcal C)=\mathbb H^2(\mathcal C)=0$. The space of pairs with \eqref{eq:hor} and fixed $a_r,a_{r+1}$ is, if it is not empty, smooth of dimension
+\begin{equation}\label{eq:dim}
+ N=(1+2r-n)a_r+(1+n-2r)a_{r+1}+n+2r(n-r),
+\end{equation}
+and its tangent space is the kernel of $\partial:H^0(\EE/\EE^0)\to H^0(K\otimes\EE/\EE^{-1})$.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: duality.} The bundle $\EE/\EE^0$ is a quotient of a trivial bundle, so $H^1(\EE/\EE^0)=0$. By Serre duality $H^1(K\otimes\EE/\EE^{-1})$ is dual to $H^0(\EE^2)$. A section of $\EE^2\subset\End V\otimes\OO$ is a constant endomorphism with image in $\bigcap W_r(z)=0$. So this group vanishes, and
+\[
+ \mathbb H^2(\mathcal C)=0,\qquad\mathbb H^1(\mathcal C)=\coker\big(H^0(\EE/\EE^0)\to H^0(K\otimes\EE/\EE^{-1})\big).
+\]
+Since $\int\partial\tr(\beta u)=0$ for smooth forms $\beta u$ of type $(0,1)$, the transpose of $\partial$ under Serre duality is $\pm\partial$. So the dual of $\mathbb H^1(\mathcal C)$ is the kernel of $\partial:H^1(\EE^2)\to H^1(K\otimes\EE^1)$. Since $H^1(\EE)=0$ and $H^0(K\otimes\EE)=0$, we have $H^1(\EE^2)=H^0(\EE/\EE^2)/\End V$ and $H^0(K\otimes\EE/\EE^1)\subset H^1(K\otimes\EE^1)$. Therefore
+\begin{equation}\label{eq:u}
+ \mathbb H^1(\mathcal C)^*\cong\{u\in H^0(\EE/\EE^2):\ \partial u\in K\otimes\EE^1\}/\End V .
+\end{equation}
+Here $\partial u$ is a well-defined section of $K\otimes\EE/\EE^1$, and the condition says that it vanishes. We show that every such $u$ is constant.
+
+\emph{Step 2: two chains of subbundles.} Represent $u$ locally by functions with values in $\End V$. Two representatives differ by a section of $\EE^2$, which vanishes on $W_{r+1}$ and has values in $W_r$. So the subbundles of $V\oplus V$
+\[
+ \Gamma_j=\{(s,us):s\in W_j\}\ (j=r,r+1),\qquad S_j=\{(v,uv+w):v\in V,\ w\in W_j\}\ (j=r,r+1)
+\]
+are well defined. We have $\Gamma_j\cong W_j$ and $S_j/(0\oplus W_j)\cong V$. Hence
+\[
+ \deg\Gamma_j=\deg S_j=-a_j .
+\]
+The derivative $u'$ is a section of $K\otimes\EE^1$. So it maps $V$ to $W_{r+1}$, $W_{r+1}$ to $W_r$ and $W_r$ to $0$. We obtain
+\begin{equation}\label{eq:chain}
+ \partial\Gamma_r\subset K\Gamma_{r+1},\qquad\partial\Gamma_{r+1}\subset KS_r,\qquad\partial S_r\subset KS_{r+1}.
+\end{equation}
+
+Let $\Gamma_{r+2}$ be the subbundle generated by $\Gamma_{r+1}$ and its derivatives. The linear map $\Gamma_{r+1}\to K\otimes(V\oplus V)/\Gamma_{r+1}$ induced by $\partial$ vanishes on $\Gamma_r$. It is not zero, since otherwise $\Gamma_{r+1}$ and $W_{r+1}$ would be constant, contrary to \eqref{eq:hor}. So $\Gamma_{r+2}$ has rank $r+2$, and there is a nonzero map of line bundles $\Gamma_{r+1}/\Gamma_r\to K\otimes\Gamma_{r+2}/\Gamma_{r+1}$. With $\alpha=-\deg\Gamma_{r+2}$ this gives
+\begin{equation}\label{eq:alpha}
+ \alpha\le2a_{r+1}-a_r-2 .
+\end{equation}
+
+In the other direction put $D_0=S_{r+1}$, $D_1=S_r$, and let $D_{i+1}$ be the kernel of the linear map $D_i\to K\otimes D_{i-1}/D_i$ induced by $\partial$, for $i\ge1$. As long as this map is not zero, $D_{i+1}$ is a subbundle of corank one in $D_i$, $\partial D_{i+1}\subset KD_i$, and with $\delta_i=-\deg D_i$ the injective map $D_i/D_{i+1}\to K\otimes D_{i-1}/D_i$ gives
+\[
+ \delta_{i+1}-\delta_i\le\delta_i-\delta_{i-1}-2 .
+\]
+Since $\delta_1-\delta_0=a_r-a_{r+1}$, it follows that
+\begin{equation}\label{eq:delta}
+ \delta_{i+1}-\delta_i\le a_r-a_{r+1}-2\qquad(i\ge1).
+\end{equation}
+The first map which is zero occurs at some $i=m\ge1$. Then $\partial D_m\subset KD_m$, and $D_m$ is constant.
+
+\emph{Step 3: $\Gamma_{r+2}\subset D_m$.} By \eqref{eq:chain} $\Gamma_{r+2}\subset S_r=D_1$. Suppose $\Gamma_{r+2}\subset D_i$ with $1\le i<m$. Since $\partial\Gamma_{r+1}\subset K\Gamma_{r+2}\subset KD_i$, we have $\Gamma_{r+1}\subset D_{i+1}$. So there is a map of line bundles $\Gamma_{r+2}/\Gamma_{r+1}\to D_i/D_{i+1}$. If it is not zero, comparison of degrees gives
+\[
+ a_{r+1}-\alpha\le\delta_{i+1}-\delta_i .
+\]
+By \eqref{eq:alpha} the left side is at least $a_r-a_{r+1}+2$, and by \eqref{eq:delta} the right side is at most $a_r-a_{r+1}-2$. This is a contradiction. So $\Gamma_{r+2}\subset D_{i+1}$.
+
+\emph{Step 4: conclusion.} The constant subspace $Y=D_m\subset V\oplus V$ contains $\Gamma_{r+1}(z)$ for all $z$ and is contained in $D_1(z)=S_r(z)$ for all $z$. Its projection to the first summand contains $\sum W_{r+1}(z)=V$. Its intersection with $0\oplus V$ is contained in $\bigcap W_r(z)=0$. So $Y$ is the graph of some $X\in\End V$. Since $\Gamma_{r+1}\subset Y$, $u-X$ vanishes on $W_{r+1}$, and since $Y\subset S_r$, it has values in $W_r$. Hence $u-X\in\EE^2$, and $u$ is constant. This proves $\mathbb H^1(\mathcal C)=0$.
+
+\emph{Step 5: smoothness.} Since $H^1(\EE/\EE^0)=0$, the space of all pairs $W_r\subset W_{r+1}$ with given degrees is smooth with tangent space $H^0(\EE/\EE^0)$. The first condition in \eqref{eq:hor} is the vanishing of a section of the bundle with fibers $H^0(K\otimes\EE/\EE^{-1})$, which has constant rank, since $H^1(K\otimes\EE/\EE^{-1})=0$ also for nearby pairs by the argument in Step 1. We have shown that its differential is surjective. The other conditions in \eqref{eq:hor} are open. The dimension is $\chi(\EE/\EE^0)-\chi(K\otimes\EE/\EE^{-1})$. We have $\deg\EE/\EE^0=-\deg\EE^0=(1+r)a_r+(n+1-r)a_{r+1}$ with rank $n+r(n-r)$, and $\EE/\EE^{-1}=\Hom(W_r,V/W_{r+1})$ has degree $(n-r)a_r+ra_{r+1}$ and rank $r(n-r)$. Riemann--Roch gives \eqref{eq:dim}.
+\end{proof}
+
+\section{Full harmonic maps}
+\subsection{The associated pair}
+Identify $\CP^n$ with the lines in $V$ with its Hermitian metric. Let $\psi:S^2\to\CP^n$ be harmonic. We write $\psi$ also for the corresponding line subbundle of $V$ and identify $\psi^*T\CP^n$ with $\Hom(\psi,\psi^\perp)$. If $\psi$ is full and neither holomorphic nor antiholomorphic, then for a unique $r$ with $1\le r\le n-1$ there are holomorphic subbundles
+\begin{equation}\label{eq:pair}
+ W_r\subset W_{r+1}\quad\text{with \eqref{eq:hor} and}\quad\psi=W_r^\perp\cap W_{r+1},
+\end{equation}
+namely the osculating bundles of a full holomorphic curve \cite{EW}. Conversely, for each such pair $W_r^\perp\cap W_{r+1}$ is harmonic.
+
+In a local coordinate let $\nabla$ be the connections on subbundles of $V$ and their homomorphisms induced by projection, with components $\n$ and $\nb$. Put $A_1=(\partial\psi)^\perp$ and $B_1=(\bd\psi)^\perp$ in $\Hom(\psi,\psi^\perp)$, and $A_{i+1}=\n A_i$, $B_{i+1}=\nb B_i$. The harmonic map equation is $\nb A_1=0$, or equivalently $\n B_1=0$. The map is isotropic, that is, $\langle A_i,B_j\rangle=0$ for all $i,j\ge1$. For a pair \eqref{eq:pair} off a finite set $\Sigma$ the $B_1,\ldots,B_r$ span $W_r$ and the $A_1,\ldots,A_{n-r}$ span $W_{r+1}^\perp$.
+
+\begin{proposition}\label{pr:lift}
+Let $\psi$ be a full harmonic map with associated pair \eqref{eq:pair}. The map which sends an infinitesimal deformation of $(W_r,W_{r+1})$, that is, an element of $\ker(\partial|H^0(\EE/\EE^0))$, to the corresponding variation of $\psi=W_r^\perp\cap W_{r+1}$ is a real isomorphism onto the space of Jacobi fields along $\psi$.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{th:van} an element of the kernel is tangent to a family of pairs. This gives a family of harmonic maps, and so a Jacobi field.
+
+Conversely let $v$ be a Jacobi field, and let $\psi_t$ be a smooth family of maps with derivative $v$ at $t=0$. We calculate modulo $t^2$. So $\nb A_1=\n B_1=0$ for $\psi_t$. The curvature of $\Hom(\psi_t,\psi_t^\perp)$ applied to $X$ is a linear combination of $A_1\langle X,A_1\rangle$, $B_1\langle X,B_1\rangle$ and $X$. We show $\langle A_i,B_j\rangle=0$ modulo $t^2$ by induction on $i+j$. Suppose this holds for $i+j\le m$. Then $\nb A_{i+1}=\n\nb A_i+[\nb,\n]A_i$ shows that $\nb A_i$ is a combination of the $A_l$ with $l<i$ for $i\le m$, since the terms with $\langle A_k,B_1\rangle$, $k<i$, vanish. In the same way $\n B_j$ is a combination of the $B_l$ with $l<j$ for $j\le m$. For $i+j=m+1$ it follows that $\bd\langle A_i,B_j\rangle=\langle\nb A_i,B_j\rangle+\langle A_i,\n B_j\rangle=0$. A change of the coordinate changes $A_i$ and $B_j$ by a factor and by combinations of earlier terms. So $\langle A_i,B_j\rangle dz^{i+j}$ is a holomorphic differential on $S^2$ modulo $t^2$, and it vanishes. This is the first-order isotropy in \cite[Proposition 4.4]{W}.
+
+Outside $\Sigma$ the sections $A_1,\ldots,A_{n-r}$ and $B_1,\ldots,B_r$ remain independent for small $t$, locally uniformly. Modulo $t^2$ all $B_j$ are orthogonal to $\psi_t$ and to $A_1,\ldots,A_{n-r}$. The orthogonal complement of these in $V$ has rank $r$, so all $B_j$ lie in $W_r(t):=\langle B_1,\ldots,B_r\rangle$. Hence $W_r(t)$ and $W_{r+1}(t):=W_r(t)\oplus\psi_t$ are holomorphic modulo $t^2$. Since $\n B_j$ is a combination of the $B_l$, $l<j$, we have $\partial W_r(t)\subset KW_{r+1}(t)$. So $v$ comes from a holomorphic section $x$ of $\EE/\EE^0$ over $S^2\setminus\Sigma$ with $\partial x=0$ in $K\otimes\EE/\EE^{-1}$.
+
+We show that $x$ extends to $S^2$. Use the orthogonal splitting $V=W_r\oplus\psi\oplus W_{r+1}^\perp$. The components of $x$ in $\Hom(W_r,\psi)$ and $\Hom(\psi,W_{r+1}^\perp)$ are determined by $v$, and they are smooth on $S^2$. The remaining component $x_+\in\Hom(W_r,W_{r+1}^\perp)$ is a holomorphic section of $\Hom(W_r,V/W_{r+1})$ over $S^2\setminus\Sigma$. We have $\n(B_1\wedge\cdots\wedge B_r)=0$, so this product vanishes at the points of $\Sigma$ to finite order. Therefore $x_+$ is meromorphic. In the splitting the equation $\partial x=0$ expresses $\n x_+$ by the other two components and the smooth maps $W_r\to K\otimes\psi\to K^2\otimes W_{r+1}^\perp$ induced by $\partial$. So $\n x_+$ is bounded. A pole of order $k\geq1$ of $x_+$ would give a pole of order $k+1$ of $\n x_+$. So $x_+$ and $x$ extend holomorphically.
+
+Finally let $x$ be an element of the kernel with $v=0$. Then only the component $x_+$ remains. The corresponding map $W_{r+1}\to V/W_{r+1}$ is holomorphic, equal to $x_+$ on $W_r$ and zero on $\psi$. So $\nb x_+=0$ and $x_+B_1=0$. Applying $\nb$ we get $x_+B_j=0$ for all $j$, and $x_+=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{th:full}]
+For holomorphic and antiholomorphic maps see \cite[Propositions 4.1 and 4.2]{LW1}. For the other maps the statement follows from Theorem~\ref{th:van} and Proposition~\ref{pr:lift}.
+\end{proof}
+
+\section{Maps that are not full}
+Let $U\subset V$ be a subspace of dimension three, $V=U\oplus U^\perp$, and let $\psi:S^2\to\PP(U)=\CP^2$ be a full harmonic map with pair $W_1\subset W_2\subset U$. We put $\varphi=W_2^\perp\cap U$. The Jacobi fields along $\psi$ in $\CP^n$ are the sums of Jacobi fields in $\PP(U)$ and of $n-2$ elements of
+\[
+ \cS=\{v\in\Gamma(\psi^*):\ \n\nb v+|b|^2v=0\},
+\]
+where $b=B_1:\psi\to W_1$. Let $a=A_1:\psi\to\varphi$ and let $\beta:W_1\to\psi$ be the holomorphic map induced by $\partial$, so $\beta=-b^*$. The equation in the definition of $\cS$ is obtained as follows. Let $v\in\Gamma(\psi^*)\otimes U^\perp$, let $s$ be a local unit section of $\psi$ and $s_t=s+tvs$. Modulo $t^2$ the map $a$ of $\psi_t$ sends $s_t$ to $as+t(\n v)s$. The component of $\bd(as)$ in $\psi$ is $-|a|^2s=-|a|^2(s_t-tvs)$. So the part of the linearized equation in $U^\perp$ is $\nb\n v+|a|^2v=0$. Since $[\n,\nb]=|a|^2-|b|^2$ on $\psi^*$, this is the equation $\n\nb v+|b|^2v=0$. It is complex linear in $v$, and it does not involve the part of the Jacobi field in $\PP(U)$. The restrictions to $\psi$ of the elements of $U^*$ belong to $\cS$.
+
+Let $\mathcal G(W_1)$ be the space of holomorphic sections $g$ of $W_1^*$ such that $\n g$ is divisible by $\beta$. If $W_1$ is spanned by a polynomial curve $f$ of degree $d$ without zeros, these are the polynomials $g$ of degree at most $d$ such that $(f,g)$ has the same ramification divisor as $f$. Similarly the line bundle $\overline\varphi\subset\overline U\cong U^*$ is holomorphic. It is spanned by the dual curve $f^*$ of $f$. Let $\mathcal G(\overline\varphi)$ be the analogous space.
+
+\begin{lemma}\label{lem:S}
+\begin{enumerate}
+\item The map $g\mapsto v$ with $\n g=v\beta$ is an isomorphism of $\mathcal G(W_1)$ onto the subspace
+\[
+ \cS'=\{v\in\cS:\ \nb v=g\circ b\ \text{for some holomorphic section $g$ of $W_1^*$}\}.
+\]
+\item If $\deg W_1=\deg W_2=-6$, then $\dim\cS\le\dim\mathcal G(W_1)+1$.
+\item $\dim\cS\ge\dim\mathcal G(W_1)+\dim\mathcal G(\overline\varphi)-3$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Flatness of $V$ gives $\n b=0$, $\nb\beta=0$, and $[\n,\nb]=|b|^2$ on $W_1^*$ in a local coordinate. Let $v\in\cS$, and let $y$ be the section of $W_1^*$ with $\nb v=y\circ b$ where $b\ne0$. The equation for $v$ says
+\begin{equation}\label{eq:y}
+ \n y=v\beta .
+\end{equation}
+
+(1) If $g\in\mathcal G(W_1)$ and $\n g=v\beta$, then $v$ is smooth, and
+\[
+ (\nb v)\beta=\nb\n g=-|b|^2g=(g\circ b)\beta .
+\]
+So $\nb v=g\circ b$, and $\n\nb v=(\n g)b=v\beta b=-|b|^2v$. Conversely, if $v\in\cS'$, then $y=g$ satisfies \eqref{eq:y}, so $g\in\mathcal G(W_1)$. If $v=0$, then $g\circ b=0$ and $g=0$. If $g=0$, then $v=0$.
+
+(2) Consider $\tau=b^2\,\nb y$ where $b\ne0$, a section of $\psi^{-2}\otimes W_1\otimes\overline K^3$. From $\nb v=y\,b$ we get
+\[
+ b\,\nb\nb v-(\nb b)\nb v=b^2\,\nb y=\tau .
+\]
+So $\tau$ extends smoothly to $S^2$. By \eqref{eq:y} and the commutator formula
+\[
+ \n\nb y=\nb(v\beta)+|b|^2y=y\,b\beta+|b|^2y=0,
+\]
+and $\n b=0$, hence $\n\tau=0$. We have $\deg\psi=\deg W_2-\deg W_1=0$. So $\tau$ is an antiholomorphic section, that is, a holomorphic section of the conjugate bundle, of a line bundle of degree
+\[
+ \deg W_1-2\deg\psi+3\deg\overline K=-6-0+6=0 .
+\]
+The space of these sections has dimension at most one. If $\tau=0$, then $y$ is holomorphic where $b\neq0$. Since $\n b=0$, the zeros of $b$ have finite order, and $y$ is meromorphic. By \eqref{eq:y} $\n y$ is bounded, and as in the proof of Proposition~\ref{pr:lift} $y$ has no poles. So the kernel of the linear map $v\mapsto\tau$ is $\cS'$, and (2) follows from (1).
+
+(3) Complex conjugation exchanges $W_1$ with $\overline\varphi$ and the operators $\n$ and $\nb$. The equation for $v$ can also be written as $\nb\n v+|a|^2v=0$. So by (1) the space $\mathcal G(\overline\varphi)$ is isomorphic, by an antilinear map, to
+\[
+ \cS''=\{v\in\cS:\ \n v=h\circ a\ \text{for some antiholomorphic section $h$ of $\varphi^*$}\}.
+\]
+Let $v\in\cS'\cap\cS''$, with $g$ and $h$ as in the definitions. Then $\ell=(g,v,h)$ is a section of $U^*=W_1^*\oplus\psi^*\oplus\varphi^*$. The components of $\bd\ell$ are $\nb g=0$, $\nb v-g\circ b=0$ and $\nb h-v\circ\beta'$, where $\beta':\varphi\to\psi$ is induced by $\bd$. The last one vanishes by the analogue of \eqref{eq:y}. In the same way $\partial\ell=0$. So $\ell$ is constant, and $\cS'\cap\cS''$ is the image of $U^*$, which has dimension three because $\psi$ is full in $\PP(U)$. This gives (3).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{th:non}]
+For $\kappa\in\CC$ let
+\[
+ f_\kappa=\big(\kappa z^3+3-\kappa,\ z^2((\kappa-2)z^3+5-\kappa),\ z^3((\kappa-3)z^3+6-\kappa)\big).
+\]
+Then $f_4=f$. The $2\times2$ minors of $(f_\kappa,f_\kappa')$ are the products of $z(z^3-1)$ with
+\begin{gather*}
+ 2\big((\kappa^2-2\kappa)z^3-\kappa^2+8\kappa-15\big),\qquad 3(\kappa-3)z(\kappa z^3-\kappa+6),\\
+ z^3\big((\kappa-2)(\kappa-3)z^3-\kappa^2+11\kappa-30\big).
+\end{gather*}
+For $\kappa=4$ these polynomials are $2(8z^3+1)$, $6z(2z^3+1)$, $2z^3(z^3-1)$. They have no common zero, and one of them has degree six. The components of $f$ have no common zero, and one of them has degree six. All this remains true for $\kappa$ near $4$. So $f_\kappa$ is a curve of degree six, its osculating bundle $W_2$ has degree $-6$, and its ramification divisor is $z(z^3-1)=0$, for all $\kappa$ near $4$. Let $\psi_\kappa=W_1^\perp\cap W_2$. It depends smoothly on $\kappa$, and it is full in $\CP^2$ since the components of $f_\kappa$ are linearly independent.
+
+By Theorem~\ref{th:full} with $n=2$, $r=1$, $a_1=a_2=6$ the complex dimension of the kernel is $16$, and the real nullity of $\psi_\kappa$ in $\CP^2$ is $32$. In $\CP^n$ it is
+\begin{equation}\label{eq:null}
+ 32+2(n-2)\dim\cS_\kappa .
+\end{equation}
+
+The space $\mathcal G(W_1)$ consists of the polynomials $g$ of degree at most six which satisfy the four linear conditions
+\[
+ f_{\kappa,1}(p)g'(p)-f_{\kappa,1}'(p)g(p)=0,\qquad p^4=p,
+\]
+where $f_{\kappa,1}=\kappa z^3+3-\kappa$ has the value $3-\kappa\ne0$ at $0$ and $3$ at the other points. For $g=\sum g_mz^m$ the condition at $0$ is $g_1=0$. The conditions at the points $\omega$ with $\omega^3=1$ are $\sum_m(m-\kappa)g_m\omega^m=0$. Taking the parts with $m$ in a fixed class modulo $3$ we obtain
+\[
+ -\kappa g_0+(3-\kappa)g_3+(6-\kappa)g_6=0,\quad(1-\kappa)g_1+(4-\kappa)g_4=0,\quad(2-\kappa)g_2+(5-\kappa)g_5=0 .
+\]
+For $\kappa\neq4$ the four conditions are independent, and for $\kappa=4$ the condition on $g_1,g_4$ follows from $g_1=0$. Hence $\dim\mathcal G(W_1)=3$ for $\kappa\ne4$ near $4$, and $\dim\mathcal G(W_1)=4$ for $\kappa=4$, where $z^4$ is the additional element. By Lemma~\ref{lem:S}(2) $\dim\cS_\kappa\le4$ for $\kappa\neq4$.
+
+Let $\kappa=4$. The dual curve is $f^*=(z^6-z^3,\ -6z^4-3z,\ 8z^3+1)$. Its ramification divisor is $4z^3-1=0$ together with the point $\infty$. The polynomial $z^2$ satisfies the conditions for $\mathcal G(\overline\varphi)$: the $2\times2$ minors of $(f^*,z^2)$ and its derivative are divisible by $4z^3-1$, and near $\infty$ the components of $z^{-6}(f^*,z^2)$ are, in $w=1/z$, equal to $1+O(w^3)$, $O(w^2)$, $O(w^3)$ and $w^4$, so their derivatives vanish at $w=0$. As $z^2$ is not a combination of the components of $f^*$, $\dim\mathcal G(\overline\varphi)\ge4$. By Lemma~\ref{lem:S}(2) and (3)
+\[
+ 5=4+4-3\le\dim\cS_4\le4+1=5 .
+\]
+So by \eqref{eq:null} the nullity of $\psi=\psi_4$ is $32+10(n-2)$, and the nullity of $\psi_\kappa$ for $\kappa\neq4$ near $4$ is at most $32+8(n-2)$.
+
+Suppose that all Jacobi fields along $\psi$ are integrable. By \cite[Lemma 1]{AS} the harmonic maps near $\psi$ form a manifold of dimension $32+10(n-2)$. At every point its tangent space consists of Jacobi fields. This is a contradiction at $\psi_\kappa$ for $\kappa\ne4$ close to $4$.
+\end{proof}
+
+\begin{remark}
+In $\CP^3$ the curve $F=(f,z^4)$ is full, and it has the same ramification divisor as $f$. Its first Gauss transform and those of the curves $(f,sz^4)$ deform $\psi$ to full maps as $s$ moves away from zero. The four ramification points of $f_\kappa$ are the same for all $\kappa$ near $4$, but only $f_4$ is a projection of such a curve. More generally, by Theorem~\ref{th:van} the pairs with $n=2$ and $a_1=a_2=6$ form a space of pure dimension $16$, and those with $n=3$, $r=1$ and $a_1=a_2=6$ a space of dimension $19$. If $f$ is a projection of such a curve in $\CP^3$, then $\dim\mathcal G(W_1)\ge4$, so the lifts of $f$ form a family of dimension at least $4$. Hence the sextics with a lift form a set of dimension at most $15$. The curve $F$ is dual to the rational quartic $(z,z^2,z^4,4z^3-1)$, up to signs and the order of the coordinates.
+\end{remark}
+
+\begin{remark}\label{rem:area}
+The maps $\psi_\kappa$ for $\kappa$ near $4$ are immersions, because the ramification divisors of $f$ and $f^*$ are disjoint. For an immersed minimal two-sphere the energy nullity is the sum of the area nullity and $6$, the real dimension of the group of conformal transformations, by \cite[Theorem 3.1]{EM}. So the area nullity also drops. If all normal Jacobi fields of the area along $\psi$ were tangent to families of minimal immersions, then after conformal reparametrization and composition with conformal transformations of $S^2$ all Jacobi fields of the energy would be integrable. So $\psi$ has a normal Jacobi field of the area which is not integrable.
+\end{remark}
+
+\section{Harmonic two-spheres in even-dimensional spheres}\label{sec:spheres}
+Let $V=\CC^{2n+1}$ with a nondegenerate symmetric bilinear form. Full harmonic maps $S^2\to S^{2n}$ correspond, up to the antipodal map, to the holomorphic subbundles $P\subset V$ of rank $n$ which are isotropic and satisfy
+\[
+ \partial P\subset K\otimes P^\perp,\qquad\bigcap_zP(z)=0 ,
+\]
+where $P^\perp$ is the orthogonal complement for the bilinear form \cite{Barbosa,Calabi,M}. Let $a=-\deg P$. The two lifts of a map and its antipode are distinguished by the spin. Fixing the spin and the area $4\pi d$ is the same as fixing $P$ with $a=2d$.
+
+\begin{theorem}\label{th:sphere}
+The space of these subbundles for fixed $a$ is smooth of dimension $a+n^2$ if it is not empty.
+\end{theorem}
+\begin{proof}
+We apply Theorem~\ref{th:van}, with $2n$ in place of $n$ and $r=n$, to $W_n=P$, $W_{n+1}=P^\perp$. The conditions \eqref{eq:hor} hold, since $\sum P^\perp(z)=(\bigcap P(z))^\perp=V$. Let $A\mapsto A^*$ be the adjoint for the bilinear form. The involution $\sigma(A)=-A^*$ of $\End V$ preserves the filtration $\EE^k$ and commutes with $\partial$. So it acts on the complex $\mathcal C$, and the invariant part $\mathcal C^\sigma$ is a direct summand. It is the deformation complex for isotropic subbundles $P$ with $\partial P\subset KP^\perp$, because the skew endomorphisms modulo those preserving $P$ are the tangent spaces of the Grassmannian of isotropic subspaces. By Theorem~\ref{th:van} $\mathbb H^1(\mathcal C^\sigma)=\mathbb H^2(\mathcal C^\sigma)=0$, and the space is smooth as in Step 5 there. The bundle $(\EE/\EE^0)^\sigma$ is an extension of $\Lambda^2P^*$ and $\Hom(P,P^\perp/P)$, where $P^\perp/P$ has degree zero. It has degree $na$ and rank $n(n+1)/2$. The bundle $(\EE/\EE^{-1})^\sigma=\Lambda^2P^*$ has degree $(n-1)a$ and rank $n(n-1)/2$. Hence the dimension is
+\[
+ na+\tfrac{n(n+1)}2-(n-1)a+\tfrac{n(n-1)}2=a+n^2.\qedhere
+\]
+\end{proof}
+
+If the harmonic map has area $4\pi d$, then $a=2d$, and Theorem~\ref{th:sphere} is \cite[Theorem A]{M}. The dimension was found by Fern\'andez \cite{F}. The proof of smoothness in \cite{M} uses a filtration by contact orders at the ramification points and a calculation with infinitesimal rotations, which are not needed here.
+
+\section*{Acknowledgements}
+Anthropic's Claude found the main arguments, carried out computations that check the vanishing theorem and the nullities in examples, and drafted the paper. The paper has not been reviewed by an independent human expert.
+
+\begin{thebibliography}{99}
+\bibitem{AS} D. Adams and L. Simon, Rates of asymptotic convergence near isolated singularities of geometric extrema, Indiana Univ. Math. J. 37 (1988), 225--254.
+\bibitem{Barbosa} J. L. M. Barbosa, On minimal immersions of $S^2$ into $S^{2m}$, Trans. Amer. Math. Soc. 210 (1975), 75--106.
+\bibitem{Calabi} E. Calabi, Minimal immersions of surfaces in Euclidean spheres, J. Differential Geom. 1 (1967), 111--125.
+\bibitem{Cr} T. A. Crawford, The space of harmonic maps from the 2-sphere to the complex projective plane, Canad. Math. Bull. 40 (1997), 285--295.
+\bibitem{CH} H. B. Cui and S. P. Huang, The Morse index, nullity and Jacobi fields of constant-curvature minimal 2-spheres in complex projective spaces, preprint (2026), \href{https://arxiv.org/abs/2609.00922}{arXiv:2609.00922}.
+\bibitem{EW} J. Eells and J. C. Wood, Harmonic maps from surfaces to complex projective spaces, Adv. Math. 49 (1983), 217--263.
+\bibitem{EM} N. Ejiri and M. Micallef, Comparison between second variation of area and second variation of energy of a minimal surface, Adv. Calc. Var. 1 (2008), 223--239, \href{https://arxiv.org/abs/0708.2188}{arXiv:0708.2188}.
+\bibitem{F} L. Fern\'andez, The dimension and structure of the space of harmonic 2-spheres in the $m$-sphere, Ann. of Math. 175 (2012), 1093--1125.
+\bibitem{Ka} H. Kawabe, A space of harmonic maps from a sphere into the complex projective space, Canad. J. Math. 65 (2013), 879--904.
+\bibitem{LW0} L. Lemaire and J. C. Wood, On the space of harmonic 2-spheres in $\mathbb CP^2$, Internat. J. Math. 7 (1996), 211--225, \href{https://arxiv.org/abs/dg-ga/9510003}{arXiv:dg-ga/9510003}.
+\bibitem{LW1} L. Lemaire and J. C. Wood, Jacobi fields along harmonic 2-spheres in $\mathbb CP^2$ are integrable, J. London Math. Soc. 66 (2002), 468--486, \href{https://arxiv.org/abs/math/0104220}{arXiv:math/0104220}.
+\bibitem{LW2} L. Lemaire and J. C. Wood, Jacobi fields along harmonic 2-spheres in $S^3$ and $S^4$ are not all integrable, Tohoku Math. J. 61 (2009), 165--204, \href{https://arxiv.org/abs/0709.1417}{arXiv:0709.1417}.
+\bibitem{M} A. Maeda, The space of full harmonic two-spheres in an even-dimensional sphere, preprint (2026), \href{https://doi.org/10.5281/zenodo.25529759}{doi:10.5281/zenodo.25529759}.
+\bibitem{W} J. C. Wood, Jacobi fields along harmonic maps, in: Differential Geometry and Integrable Systems, Contemp. Math. 308, Amer. Math. Soc., 2002, 329--340, \href{https://arxiv.org/abs/math/0104123}{arXiv:math/0104123}.
+\end{thebibliography}
+\end{document}

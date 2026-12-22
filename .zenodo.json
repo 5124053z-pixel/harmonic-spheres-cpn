@@ -1,0 +1,28 @@
+{
+  "title": "Jacobi fields along harmonic two-spheres in complex projective spaces",
+  "creators": [
+    {
+      "name": "Maeda, Akihiro"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Lemaire and Wood proved that all Jacobi fields along harmonic maps from the two-sphere to CP² are integrable. We consider CPⁿ for n ≥ 3. For linearly full harmonic maps all Jacobi fields are integrable, and we compute the nullity. For maps that are not full it can fail: for every n ≥ 3 we give an explicit example with rational coefficients, whose image lies in a CP². The proof for full maps is a short argument with degrees of subbundles. It also gives a new proof that the space of full harmonic two-spheres of fixed area and spin in S²ⁿ is smooth.</p><p>The archive contains the paper, its LaTeX source and check scripts. This preprint has not undergone independent human peer review. The paper describes the assistance of Claude.</p>",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "harmonic maps",
+    "minimal two-spheres",
+    "complex projective space",
+    "Jacobi fields",
+    "nullity",
+    "integrability"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25529759",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}
